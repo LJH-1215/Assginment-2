@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all movies in my collection with search and filter options">
+    <title>My Movie Collection | Browse Movies</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🎬 My Movie Collection</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html" class="active">Movies</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Movie Collection</h2>
+            <p>Browse, search, and filter through my movie collection</p>
+        </div>
+
+        <div class="controls-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search movies by title, director, or genre...">
+                <button id="search-btn" class="btn-primary">Search</button>
+            </div>
+
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select">
+                        <option value="title-asc">Title (A-Z)</option>
+                        <option value="title-desc">Title (Z-A)</option>
+                        <option value="year-asc">Year (Oldest First)</option>
+                        <option value="year-desc">Year (Newest First)</option>
+                        <option value="rating-desc">Rating (High to Low)</option>
+                        <option value="rating-asc">Rating (Low to High)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="genre-filter">Filter by genre:</label>
+                    <select id="genre-filter">
+                        <option value="all">All Genres</option>
+                        <!-- Genres will be populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="year-filter">Filter by year:</label>
+                    <select id="year-filter">
+                        <option value="all">All Years</option>
+                        <!-- Years will be populated by JavaScript -->
+                    </select>
+                </div>
+
+                <button id="reset-filters" class="btn-secondary">Reset Filters</button>
+            </div>
+        </div>
+
+        <div class="results-info">
+            <p id="results-count">Showing 0 movies</p>
+        </div>
+
+        <div class="movie-grid" id="movie-list">
+            <!-- Movies will be loaded here by JavaScript -->
+        </div>
+
+        <div class="pagination" id="pagination">
+            <!-- Pagination controls will be added by JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 My Movie Collection. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://validator.w3.org/" target="_blank" rel="noopener">HTML5 Validator</a> | 
+                <a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">CSS Validator</a> |
+                <a href="mailto:contact@mymoviecollection.com">📧 Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/models/Movie.js"></script>
+    <script src="js/models/MovieCollection.js"></script>
+    <script src="js/views/MovieView.js"></script>
+    <script src="js/controllers/AppController.js"></script>
+    <script src="js/controllers/SearchController.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const appController = new AppController();
+            appController.initMoviesPage();
+        });
+    </script>
+</body>
+</html>

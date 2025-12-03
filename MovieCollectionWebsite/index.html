@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Personal Movie Collection - Browse and discover amazing films">
+    <meta name="keywords" content="movies, film collection, cinema, reviews">
+    <meta name="author" content="Movie Collector">
+    <title>My Movie Collection | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/film-icon.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🎬 My Movie Collection</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Welcome to My Movie Collection</h2>
+                <p>Explore my curated collection of favorite films from various genres and eras.</p>
+                <a href="movies.html" class="btn-primary">Browse Collection</a>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">🎞️</div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <h3>Featured Movies</h3>
+            <div class="movie-grid" id="featured-movies">
+                <!-- Featured movies will be loaded by JavaScript -->
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="stat-card">
+                <h4>Total Movies</h4>
+                <p class="stat-number" id="total-movies">0</p>
+            </div>
+            <div class="stat-card">
+                <h4>Genres</h4>
+                <p class="stat-number" id="total-genres">0</p>
+            </div>
+            <div class="stat-card">
+                <h4>Avg Rating</h4>
+                <p class="stat-number" id="avg-rating">0.0</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 My Movie Collection. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://validator.w3.org/" target="_blank" rel="noopener">HTML5 Validator</a> | 
+                <a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">CSS Validator</a> |
+                <a href="mailto:contact@mymoviecollection.com">📧 Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/models/Movie.js"></script>
+    <script src="js/models/MovieCollection.js"></script>
+    <script src="js/views/MovieView.js"></script>
+    <script src="js/controllers/AppController.js"></script>
+    <script src="js/controllers/SearchController.js"></script>
+    
+    <script>
+        // Initialize the app when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const appController = new AppController();
+            appController.initHomePage();
+        });
+    </script>
+</body>
+</html>
